@@ -136,3 +136,56 @@ main{width:min(1500px,92%);margin:24px auto 46px}.alert,.acoes,.painel,.fonte,.c
 
 /* V2.9: confirmação de presença */
 .presence-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}.presence-registered{display:inline-flex;align-items:center;background:#e5f4eb;color:#12643a;border:1px solid #b9dfc8;border-radius:8px;padding:9px 12px;font-weight:700;white-space:nowrap}.presence-menu{position:relative}.presence-menu summary{list-style:none;cursor:pointer;border:1px solid #cbd5df;border-radius:8px;background:white;color:#103f70;padding:6px 13px;font-size:22px;line-height:1.2}.presence-menu summary::-webkit-details-marker{display:none}.presence-menu .presence-cancel{display:block;margin-top:6px;background:#fff;color:#a32626;border:1px solid #e2bcbc;white-space:normal;max-width:230px;text-align:left}.presence-menu summary:focus-visible{outline:2px solid #103f70}.presence-menu:not([open]) .presence-cancel{display:none}@media(max-width:650px){.presence-actions{justify-content:flex-start}.presence-menu summary{min-height:44px}.presence-registered{white-space:normal}}
+
+
+/* V10 - Alinhamento dos filtros compartilhados */
+#sharedFilters, #reportOptions > .filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#sharedFilters label, #reportOptions > .filters label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+#sharedFilters input, #sharedFilters select,
+#reportOptions > .filters select, #clearReport {
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  line-height: normal;
+  font-size: 14px;
+}
+#sharedFilters select, #reportOptions > .filters select {
+  text-align: center;
+  text-align-last: center;
+  padding-right: 24px;
+}
+#sharedFilters #busca { width: 300px; max-width: 100%; }
+#sharedFilters #cargoFiltro { min-width: 180px; }
+#sharedFilters #situacao { min-width: 120px; }
+@media (max-width: 650px) {
+  #sharedFilters, #reportOptions > .filters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  #sharedFilters label, #reportOptions > .filters label {
+    min-height: 0;
+    justify-content: flex-start;
+    margin-top: 6px;
+  }
+  #sharedFilters input, #sharedFilters select,
+  #reportOptions > .filters select, #clearReport {
+    width: 100%; min-width: 0;
+  }
+}
