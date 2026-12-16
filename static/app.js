@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id); let db, role, rows=[], page='Visão Geral', channel, generation=0, timer;
-const ordem=['governador','vice-governador','senador','deputado federal','deputado estadual']; const rank=c=>{let i=ordem.indexOf(norm(c));return i<0?99:i};
+const ordem=['governador','vice-governadora','senador','1º suplente de senador','2º suplente de senador','deputado federal','deputado estadual']; const rank=c=>{let i=ordem.indexOf(norm(c));return i<0?99:i};
 const status=t=>$('status').textContent=t;
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const fmt=s=>s?new Date(s).toLocaleString('pt-BR'): '—';
